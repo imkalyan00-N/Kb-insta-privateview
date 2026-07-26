@@ -16,7 +16,7 @@
         }
 
         body {
-            background-color: #07090f; 
+            background-color: #0b0d14; /* Original reference deep dark color */
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -25,44 +25,47 @@
             color: white;
         }
 
+        /* Top Header Card */
         .card {
-            background: #0f111a;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: #13151f; /* Slightly lighter card color */
+            border: 1px solid rgba(255, 255, 255, 0.03);
             border-radius: 30px;
             width: 100%;
             max-width: 400px;
             padding: 40px 20px;
             text-align: center;
             margin-bottom: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
         }
 
         .header-title {
             font-size: 28px;
             font-weight: 800;
             line-height: 1.2;
-            color: #e2e8f0;
+            color: #ffffff;
             margin-bottom: 15px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 5px;
+            gap: 15px;
         }
 
-        .header-title span.icon {
-            font-size: 32px;
+        .icon-box {
+            width: 60px;
+            height: 60px;
             background: white;
-            color: black;
-            padding: 5px 10px;
-            border-radius: 8px;
-            margin-bottom: 5px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
         }
 
         .header-subtitle {
             font-size: 14px;
             color: #e2e8f0;
             font-weight: 400;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             line-height: 1.5;
         }
 
@@ -70,9 +73,9 @@
             color: #ff5a5a;
             font-weight: 600;
             font-size: 15px;
-            letter-spacing: 0.5px;
         }
 
+        /* Action Card */
         .action-card {
             padding: 30px 20px;
             display: flex;
@@ -83,10 +86,10 @@
         input {
             width: 100%;
             padding: 16px 20px;
-            background: #1c1e26;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #1c1e29;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             color: white;
-            border-radius: 50px;
+            border-radius: 30px;
             outline: none;
             margin-bottom: 20px;
             font-size: 15px;
@@ -98,20 +101,20 @@
         }
 
         button {
-            width: 70%;
+            width: 80%;
             padding: 15px;
-            background: linear-gradient(90deg, #6366f1, #a855f7);
+            background: linear-gradient(90deg, #7c3aed, #a855f7);
             border: none;
             color: white;
             font-weight: 600;
             font-size: 16px;
-            border-radius: 50px;
+            border-radius: 30px;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+            box-shadow: 0 5px 20px rgba(124, 58, 237, 0.3);
             transition: opacity 0.2s;
         }
 
@@ -119,20 +122,37 @@
             opacity: 0.8;
         }
 
+        /* Hacking Terminal Box */
+        .terminal-box {
+            display: none;
+            width: 100%;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 10px;
+            text-align: left;
+            font-family: monospace;
+            font-size: 12px;
+            color: #4ade80; /* Hacker Green */
+            height: 120px;
+            overflow: hidden;
+        }
+
+        /* Success Box */
         .success-box {
             display: none;
-            background: #000000;
+            background: #050505;
             border-radius: 20px;
             padding: 15px 20px;
             width: 100%;
             text-align: center;
             margin-top: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .success-title {
             color: white;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 700;
             display: flex;
             justify-content: center;
@@ -146,17 +166,17 @@
             font-size: 13px;
         }
 
+        /* Video Container */
         .media-container {
             display: none;
-            margin-top: 25px;
+            margin-top: 20px;
             width: 100%;
             animation: fadeIn 0.5s ease-in-out;
         }
 
         .media-container video {
             width: 100%;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 15px;
             background: #000;
         }
 
@@ -171,63 +191,91 @@
 
     <div class="card">
         <div class="header-title">
-            <span class="icon">💼</span>
-            Instagram<br>Private Viewer
+            <div class="icon-box">💼</div>
+            Instagram Private Account Viewer
         </div>
-        <p class="header-subtitle">Extract highest resolution images<br>from any profile</p>
+        <p class="header-subtitle">Extract highest resolution images & videos<br>from any private profile</p>
         <div class="credit">✨ Developed by kalyan ✨</div>
     </div>
 
     <div class="card action-card">
-        <input type="text" id="username" placeholder="axion.root" autocomplete="off">
-        <button id="fetchBtn" onclick="startFetch()">
+        <input type="text" id="username" placeholder="Enter username (e.g., axion.root)" autocomplete="off">
+        <button id="fetchBtn" onclick="startHack()">
             🔍 Fetch Posts
         </button>
 
+        <div class="terminal-box" id="terminalBox">
+            <div id="logText"></div>
+        </div>
+
         <div class="success-box" id="successBox">
             <div class="success-title">
-                <span style="color: #4ade80; font-size: 18px;">✅</span> 1 private post accessed
+                <span style="color: #4ade80; font-size: 20px;">✅</span> 1 private post accessed
             </div>
             <div class="success-subtitle" id="targetLabel">@username • Highest resolution</div>
         </div>
 
         <div class="media-container" id="mediaBox">
             <video id="hackedVideo" controls autoplay loop muted playsinline>
-                <source src="/static/xx__mr_perfect__xx-20260726-0001.mp4" type="video/mp4">
-                Your browser does not support the video tag.
+                <source src="/static/video.mp4" type="video/mp4">
             </video>
         </div>
     </div>
 
     <script>
-        function startFetch() {
+        function startHack() {
             const rawUsername = document.getElementById("username").value.trim();
             const username = rawUsername ? rawUsername.replace('@', '') : 'axion.root'; 
             
             const btn = document.getElementById("fetchBtn");
             const input = document.getElementById("username");
+            const terminal = document.getElementById("terminalBox");
+            const logText = document.getElementById("logText");
             
-            btn.innerHTML = "⏳ Connecting...";
-            input.disabled = true;
+            // Hide Input & Button
+            btn.style.display = "none";
+            input.style.display = "none";
+            
+            // Show Terminal
+            terminal.style.display = "block";
 
-            setTimeout(() => {
-                btn.innerHTML = "🔓 Decrypting...";
-                
-                setTimeout(() => {
-                    btn.style.display = "none";
-                    input.style.display = "none";
-                    
-                    document.getElementById("targetLabel").innerHTML = `@${username} • Highest resolution`;
-                    document.getElementById("successBox").style.display = "block";
-                    
-                    const mediaBox = document.getElementById("mediaBox");
-                    mediaBox.style.display = "block";
+            // The Hacking Logs Sequence
+            const logs = [
+                `> Connecting to Instagram Graph API...`,
+                `> Target ID verified: @${username}`,
+                `> Bypassing private account restrictions...`,
+                `> Decrypting media blocks... (1/1)`,
+                `> Extracting highest resolution files...`,
+                `> Access Granted! Loading interface...`
+            ];
 
-                    const vid = document.getElementById("hackedVideo");
-                    vid.play().catch(e => console.log("Autoplay prevented"));
+            let i = 0;
+            logText.innerHTML = "";
+
+            const interval = setInterval(() => {
+                if (i < logs.length) {
+                    logText.innerHTML += logs[i] + "<br>";
+                    terminal.scrollTop = terminal.scrollHeight; // Auto-scroll down
+                    i++;
+                } else {
+                    clearInterval(interval);
                     
-                }, 1500);
-            }, 1000); 
+                    // After decoding finishes (Wait 1 more second)
+                    setTimeout(() => {
+                        terminal.style.display = "none"; // Hide terminal
+                        
+                        // Show Success UI
+                        document.getElementById("targetLabel").innerHTML = `@${username} • Highest resolution`;
+                        document.getElementById("successBox").style.display = "block";
+                        
+                        // Show and Play Video
+                        const mediaBox = document.getElementById("mediaBox");
+                        mediaBox.style.display = "block";
+                        const vid = document.getElementById("hackedVideo");
+                        vid.play().catch(e => console.log(e));
+                    }, 1000);
+                }
+            }, 800); // Speed of the hacking text (800ms per line)
         }
     </script>
 </body>
