@@ -124,15 +124,13 @@
 
         .media-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: 1fr; /* Changed to 1 column to make the video look big & real */
             gap: 12px;
             margin-top: 15px;
         }
 
-        .media-grid img, .media-grid video {
+        .media-grid video {
             width: 100%;
-            height: 180px;
-            object-fit: cover;
             border-radius: 10px;
             border: 1px solid rgba(255,255,255,0.1);
             background: #000;
@@ -174,15 +172,12 @@
     </div>
 
     <script>
-        // Mee media files ikkada map cheyandi
-        // "type" ane deggara adi image aa video naa ani cheppali
+        // Exact username and your GitHub uploaded video file name
         const database = {
-            "target_friend": [
-                { type: "image", src: "media/photo1.jpg" },
-                { type: "video", src: "media/video1.mp4" },
-                { type: "image", src: "media/photo2.jpg" }
+            "axion.root": [
+                { type: "video", src: "xx__mr_perfect__xx-20260726-0001.mp4" }
             ],
-            // Default files in case vere name isthe
+            // Default files in case you type a different name
             "default": [
                 { type: "image", src: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" }
             ]
@@ -222,7 +217,6 @@
             const interval = setInterval(() => {
                 if(i < logs.length) {
                     logElement.innerHTML += `> ${logs[i]}<br>`;
-                    // Scroll to bottom of terminal
                     consoleBox.scrollTop = consoleBox.scrollHeight;
                     i++;
                 } else {
@@ -230,9 +224,9 @@
                     setTimeout(() => {
                         consoleBox.style.display = "none";
                         showResults(username);
-                    }, 1000); // 1 second pause before showing results
+                    }, 1000); 
                 }
-            }, 800); // Terminal speed
+            }, 800); 
         }
 
         function showResults(username) {
@@ -244,7 +238,7 @@
             const grid = document.getElementById("mediaGrid");
             grid.innerHTML = ""; 
 
-            // Loop through data and append real images/videos
+            // Load the real video
             mediaData.forEach(media => {
                 if (media.type === "image") {
                     const imgElement = document.createElement("img");
@@ -256,7 +250,7 @@
                     videoElement.src = media.src;
                     videoElement.controls = true; 
                     videoElement.autoplay = true;
-                    videoElement.muted = true; // Auto-play ki muted unte better
+                    videoElement.muted = true; // Required for auto-play on browsers
                     videoElement.loop = true;
                     grid.appendChild(videoElement);
                 }
