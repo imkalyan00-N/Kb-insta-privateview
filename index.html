@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaVault - Advanced Extractor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #050505;
+            background-image: radial-gradient(circle at 50% -20%, #1a1a2e, #050505);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px 30px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.7);
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #e0e0e0, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            font-size: 13px;
+            color: #8b949e;
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #30363d;
+            color: white;
+            border-radius: 12px;
+            outline: none;
+            margin-bottom: 15px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #6d28d9, #9333ea);
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .console-box {
+            display: none;
+            margin-top: 20px;
+            background: #0d1117;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: left;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            color: #56d364;
+            height: 140px;
+            overflow: hidden;
+            border: 1px solid #30363d;
+        }
+
+        .result-section {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .success-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .success-header span {
+            color: #56d364;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .media-grid img, .media-grid video {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: #000;
+        }
+
+        .error-msg {
+            display: none;
+            color: #f85149;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div class="header">
+            <h1>⚙️ InstaData Extractor</h1>
+            <p>v3.4.1 • End-to-End Encrypted Bypass</p>
+        </div>
+
+        <input type="text" id="username" placeholder="Enter target @username" autocomplete="off">
+        <button id="fetchBtn" onclick="startExtraction()">Initialize Protocol</button>
+        <p class="error-msg" id="errorMsg">Error: Target username required.</p>
+
+        <div class="console-box" id="console">
+            <span id="logText">Establishing secure connection...</span><br>
+        </div>
+
+        <div class="result-section" id="resultArea">
+            <div class="success-header">
+                <span id="successMsg">✅ Extraction Complete</span>
+                <span style="color: #8b949e; font-size: 12px;" id="targetLabel"></span>
+            </div>
+            
+            <div class="media-grid" id="mediaGrid">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // Mee media files ikkada map cheyandi
+        // "type" ane deggara adi image aa video naa ani cheppali
+        const database = {
+            "target_friend": [
+                { type: "image", src: "media/photo1.jpg" },
+                { type: "video", src: "media/video1.mp4" },
+                { type: "image", src: "media/photo2.jpg" }
+            ],
+            // Default files in case vere name isthe
+            "default": [
+                { type: "image", src: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" }
+            ]
+        };
+
+        function startExtraction() {
+            const rawUsername = document.getElementById("username").value.trim().toLowerCase();
+            const username = rawUsername.replace('@', ''); 
+            
+            if(!username) {
+                document.getElementById("errorMsg").style.display = "block";
+                return;
+            }
+
+            document.getElementById("errorMsg").style.display = "none";
+            document.getElementById("fetchBtn").style.display = "none";
+            document.getElementById("username").style.display = "none";
+            
+            const consoleBox = document.getElementById("console");
+            consoleBox.style.display = "block";
+
+            // Realistic terminal logs
+            const logs = [
+                `[SYS] Handshake with graph.instagram.com... OK`,
+                `[SYS] Locating node for user ID: @${username}`,
+                `[AUTH] Bypassing Meta Graph API restrictions...`,
+                `[AUTH] Injecting session token... SUCCESS`,
+                `[DATA] Scraping private media URLs...`,
+                `[DATA] Downloading raw files... 100%`,
+                `[SYS] Decrypting packets... DONE`
+            ];
+
+            let i = 0;
+            const logElement = document.getElementById("logText");
+            logElement.innerHTML = `[SYS] Establishing secure connection...<br>`;
+            
+            const interval = setInterval(() => {
+                if(i < logs.length) {
+                    logElement.innerHTML += `> ${logs[i]}<br>`;
+                    // Scroll to bottom of terminal
+                    consoleBox.scrollTop = consoleBox.scrollHeight;
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        consoleBox.style.display = "none";
+                        showResults(username);
+                    }, 1000); // 1 second pause before showing results
+                }
+            }, 800); // Terminal speed
+        }
+
+        function showResults(username) {
+            document.getElementById("targetLabel").innerText = `@${username}`;
+            document.getElementById("resultArea").style.display = "block";
+
+            const mediaData = database[username] || database["default"];
+            
+            const grid = document.getElementById("mediaGrid");
+            grid.innerHTML = ""; 
+
+            // Loop through data and append real images/videos
+            mediaData.forEach(media => {
+                if (media.type === "image") {
+                    const imgElement = document.createElement("img");
+                    imgElement.src = media.src;
+                    grid.appendChild(imgElement);
+                } 
+                else if (media.type === "video") {
+                    const videoElement = document.createElement("video");
+                    videoElement.src = media.src;
+                    videoElement.controls = true; 
+                    videoElement.autoplay = true;
+                    videoElement.muted = true; // Auto-play ki muted unte better
+                    videoElement.loop = true;
+                    grid.appendChild(videoElement);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
